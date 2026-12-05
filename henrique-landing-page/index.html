@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="Portfólio de conclusão do curso Inteligências Artificiais Generativas Aplicadas à Programação — SENAI Ary Torres.">
+  <title>Henrique DEV | Inteligência Artificial & Desenvolvimento</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{--bg:#070b16;--panel:#0d1425;--panel2:#101b30;--text:#eaf2ff;--muted:#9aa9c2;--cyan:#58e6f2;--violet:#9b83ff;--line:rgba(130,174,220,.16);--glow:0 0 34px rgba(63,221,239,.16)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",sans-serif;line-height:1.6;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 10%,rgba(58,93,176,.17),transparent 38%),radial-gradient(ellipse at 90% 35%,rgba(102,54,175,.13),transparent 35%),linear-gradient(rgba(80,130,180,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(80,130,180,.035) 1px,transparent 1px);background-size:auto,auto,42px 42px,42px 42px}
+    a{color:inherit;text-decoration:none}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{position:absolute;top:0;left:0;width:100%;z-index:5;border-bottom:1px solid var(--line);background:rgba(7,11,22,.45);backdrop-filter:blur(14px)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:700;font-size:1.25rem;letter-spacing:-.05em}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:28px;color:var(--muted);font-size:.9rem}.navlinks a:hover{color:var(--cyan)}.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:8px}
+    .hero{min-height:760px;height:100svh;max-height:980px;position:relative;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px;background:radial-gradient(ellipse at 75% 45%,rgba(25,88,124,.22),transparent 45%)}
+    #comets{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+    .eyebrow,.mono{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;color:var(--cyan)}.eyebrow{display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:32px;height:1px;background:var(--cyan)}
+    h1{font-size:clamp(3.2rem,7vw,6.1rem);line-height:.98;letter-spacing:-.075em;margin:22px 0}.gradient{background:linear-gradient(100deg,#fff 10%,var(--cyan) 55%,#a995ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{font-size:1.08rem;color:var(--muted);max-width:620px}.hero-copy strong{color:var(--text);font-weight:600}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:9px;font-weight:600;font-size:.92rem;border:1px solid var(--line);transition:.25s}.btn-primary{color:#041116;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 25px rgba(88,230,242,.2)}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 36px rgba(88,230,242,.38)}.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+    .portrait-wrap{position:relative;justify-self:center;width:min(340px,80%);aspect-ratio:4/5}.portrait-frame{position:absolute;inset:0;border:1px solid rgba(88,230,242,.55);border-radius:18px;background:linear-gradient(145deg,rgba(88,230,242,.1),rgba(155,131,255,.07));box-shadow:var(--glow);overflow:hidden;transform:rotate(3deg)}
+    .portrait-frame:before,.portrait-frame:after{content:"";position:absolute;width:46px;height:46px;border-color:var(--cyan);border-style:solid;z-index:2}.portrait-frame:before{top:12px;left:12px;border-width:1px 0 0 1px}.portrait-frame:after{right:12px;bottom:12px;border-width:0 1px 1px 0}
+    .photo-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 35%,rgba(88,230,242,.16),transparent 42%),linear-gradient(160deg,#111e35,#090f1d)}
+    .photo-icon{width:90px;height:90px;border:1px dashed rgba(88,230,242,.65);border-radius:50%;display:grid;place-items:center;font-size:2rem;color:var(--cyan);margin-bottom:18px}.photo-placeholder strong{font-size:1.1rem}.photo-placeholder small{color:var(--muted);margin-top:7px}.photo-hint{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#0d1728;border:1px solid var(--line);padding:8px 13px;border-radius:6px;color:var(--muted);font: .68rem "DM Mono",monospace}
+    .scroll-note{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:var(--muted);font: .68rem "DM Mono",monospace;letter-spacing:.15em}
+    section{padding:105px 0}.section-head{max-width:720px;margin-bottom:42px}.section-kicker{color:var(--cyan);font: .72rem "DM Mono",monospace;letter-spacing:.15em;text-transform:uppercase}.section-head h2{font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.06em;line-height:1.1;margin:12px 0}.section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.glass{background:linear-gradient(145deg,rgba(18,30,51,.9),rgba(10,17,31,.88));border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 18px 55px rgba(0,0,0,.12)}.glass h3{margin:0 0 12px;font-size:1.15rem}.glass p{margin:0;color:var(--muted)}.statline{display:flex;gap:12px;align-items:center;margin-top:22px;color:var(--muted);font-size:.86rem}.statline b{color:var(--cyan);font:1.4rem "DM Mono",monospace}
+    .cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cap-card{padding:22px 19px;min-height:190px;background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:.25s}.cap-card:hover{transform:translateY(-5px);border-color:rgba(88,230,242,.55);box-shadow:var(--glow)}.cap-num{font: .72rem "DM Mono",monospace;color:var(--cyan)}.cap-card h3{font-size:1rem;line-height:1.35;margin:17px 0 8px}.cap-card p{font-size:.84rem;color:var(--muted);margin:0}
+    .content-section{background:linear-gradient(180deg,transparent,rgba(13,20,37,.7),transparent)}.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.module{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}.module summary{cursor:pointer;list-style:none;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-weight:600}.module summary::-webkit-details-marker{display:none}.module summary:after{content:"+";color:var(--cyan);font:1.5rem "DM Mono",monospace}.module[open] summary:after{content:"−"}.module summary span{display:flex;align-items:center;gap:14px}.module-num{color:var(--cyan);font: .75rem "DM Mono",monospace}.module ul{margin:0;padding:0 25px 24px 58px;color:var(--muted);font-size:.91rem}.module li{padding:4px 0}.module li::marker{color:var(--cyan)}
+    .soft-skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.skill{display:flex;align-items:center;gap:16px;padding:23px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.skill-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:rgba(88,230,242,.1);color:var(--cyan);font-size:1.2rem}.skill p{margin:0;font-weight:600}
+    .school-card{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:30px;border:1px solid rgba(88,230,242,.28);border-radius:15px;background:linear-gradient(110deg,rgba(23,54,76,.65),rgba(20,22,48,.65))}.school-card h3{margin:0 0 6px;font-size:1.4rem}.school-card p{margin:0;color:var(--muted)}.school-tag{white-space:nowrap;border:1px solid rgba(88,230,242,.4);color:var(--cyan);padding:9px 13px;border-radius:6px;font: .7rem "DM Mono",monospace}
+    footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-inner a{color:var(--cyan)}.backtop{position:fixed;right:22px;bottom:22px;width:43px;height:43px;border:1px solid var(--line);border-radius:10px;background:#101b30;color:var(--cyan);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.2s;z-index:4}.backtop.show{opacity:1;pointer-events:auto}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr .7fr;gap:25px}.cap-grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:15px}.portrait-wrap{width:min(280px,100%)}}
+    @media(max-width:650px){.container{width:min(100% - 32px,520px)}nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;width:100%;padding:18px 22px;background:#0b1221;border-bottom:1px solid var(--line);flex-direction:column}.navlinks.open{display:flex}.hero{height:auto;min-height:900px;max-height:none;padding:120px 0 90px}.hero-grid{grid-template-columns:1fr;text-align:center}.eyebrow{justify-content:center}.hero-copy{margin:auto}.hero-actions{justify-content:center}.portrait-wrap{width:230px;margin:25px auto 5px}.scroll-note{display:none}section{padding:75px 0}.about-grid,.modules,.soft-skills{grid-template-columns:1fr}.cap-grid{gap:10px}.cap-card{padding:18px 15px;min-height:175px}.school-card,.footer-inner{align-items:flex-start;flex-direction:column}.school-tag{white-space:normal}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container">
+      <a class="brand" href="#inicio">Henrique <span>DEV</span><span style="color:#eaf2ff">.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#sobre">Sobre</a><a href="#competencias">Competências</a><a href="#conteudo">Conteúdo</a><a href="#formacao">Formação</a><a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <canvas id="comets" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Desenvolvimento • Inteligência Artificial</div>
+          <h1>Olá, eu sou<br><span class="gradient">Henrique Oliveira</span></h1>
+          <p class="hero-copy">Explorando o futuro da tecnologia por meio da <strong>programação e das inteligências artificiais generativas</strong>. Esta página apresenta os conhecimentos e competências desenvolvidos no curso do SENAI Ary Torres.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#conteudo">Explorar o curso <span>↘</span></a>
+            <a class="btn btn-ghost" href="https://github.com/henrimory" target="_blank" rel="noopener noreferrer">⌘ GitHub</a>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <div class="portrait-frame">
+            <!-- Para usar sua foto, substitua este bloco por: <img src="minha-foto.jpg" alt="Henrique Oliveira" style="width:100%;height:100%;object-fit:cover"> -->
+            <div class="photo-placeholder">
+              <div class="photo-icon">＋</div>
+              <strong>Sua foto aqui</strong>
+              <small>Adicione uma imagem pessoal</small>
+            </div>
+          </div>
+          <div class="photo-hint">IDENTIDADE DO DESENVOLVEDOR // 001</div>
+        </div>
+      </div>
+      <div class="scroll-note">ROLE PARA DESCOBRIR &nbsp; ↓</div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">01 / Apresentação</div><h2>Tecnologia com <span class="gradient">intenção.</span></h2><p>Uma jornada de aprendizado que conecta fundamentos de inteligência artificial, desenvolvimento de soluções e produtividade com ferramentas generativas.</p></div>
+        <div class="about-grid">
+          <article class="glass"><h3>O curso</h3><p>O curso <strong>Inteligências Artificiais Generativas Aplicadas à Programação – ChatGPT</strong> aborda conceitos, aplicações e práticas para utilizar IA como apoio na criação, análise, correção e evolução de soluções de software.</p><div class="statline"><b>IA</b><span>Do entendimento dos modelos à aplicação em projetos.</span></div></article>
+          <article class="glass"><h3>Objetivo da formação</h3><p>Desenvolver a capacidade de identificar tecnologias de IA, compreender seus fundamentos e aplicar ferramentas generativas no fluxo de trabalho de programação, incluindo chatbots, APIs, testes e publicação.</p><div class="statline"><b>DEV</b><span>Aprendizado aplicado à resolução de problemas reais.</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="competencias">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">02 / Capacidades técnicas</div><h2>Competências <span class="gradient">desenvolvidas.</span></h2><p>Principais habilidades trabalhadas ao longo da formação.</p></div>
+        <div class="cap-grid">
+          <article class="cap-card"><div class="cap-num">CAP. 01</div><h3>Fundamentos de IA</h3><p>Identificar IAs generativas, arquiteturas e princípios de funcionamento.</p></article>
+          <article class="cap-card"><div class="cap-num">CAP. 02</div><h3>Aprendizado de máquina</h3><p>Aplicar fundamentos de treinamento e aprendizado de máquina.</p></article>
+          <article class="cap-card"><div class="cap-num">CAP. 03</div><h3>Chatbots e NLP</h3><p>Criar chatbots personalizados com processamento de linguagem natural.</p></article>
+          <article class="cap-card"><div class="cap-num">CAP. 04</div><h3>Soluções com IA</h3><p>Estruturar e codificar soluções utilizando inteligências artificiais.</p></article>
+          <article class="cap-card"><div class="cap-num">CAP. 05</div><h3>Debugging</h3><p>Corrigir erros em scripts, builds e deploys com apoio do ChatGPT.</p></article>
+          <article class="cap-card"><div class="cap-num">CAP. 06</div><h3>Refatoração</h3><p>Melhorar a estrutura, legibilidade e organização de códigos existentes.</p></article>
+          <article class="cap-card"><div class="cap-num">CAP. 07</div><h3>Modelos personalizados</h3><p>Explorar APIs, coleta e pré-processamento de dados, parâmetros e avaliação.</p></article>
+          <article class="cap-card"><div class="cap-num">CAP. 08</div><h3>Integração via API</h3><p>Implementar ChatGPT em aplicações e chatbots usando bibliotecas e APIs.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="conteudo">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">03 / Programa de estudos</div><h2>Conteúdo do <span class="gradient">curso.</span></h2><p>Os módulos abaixo organizam os conhecimentos abordados. Selecione cada tópico para consultar os assuntos.</p></div>
+        <div class="modules">
+          <details class="module" open><summary><span><b class="module-num">01</b> Inteligência Artificial</span></summary><ul><li>Definição de Inteligência Artificial</li><li>Aprendizado supervisionado</li><li>Aprendizado não supervisionado</li><li>Aprendizado por reforço</li><li>Processamento de Linguagem Natural (NLP)</li><li>STT (Speech-to-Text) e TTS (Text-to-Speech)</li><li>Visão computacional</li><li>Sistemas especialistas</li><li>Redes neurais</li></ul></details>
+          <details class="module"><summary><span><b class="module-num">02</b> Inteligência Artificial Generativa</span></summary><ul><li>Definição e aplicações</li><li>Características e treinamento</li><li>Métricas de avaliação</li><li>ChatGPT: interface e utilização</li><li>Comandos e construção de prompts</li></ul></details>
+          <details class="module"><summary><span><b class="module-num">03</b> Produtividade na programação</span></summary><ul><li>Pesquisas e exploração de soluções</li><li>Correção de bugs</li><li>Refatoração de código</li><li>Aprendizado de novas tecnologias</li><li>Elaboração de guias de estudo</li></ul></details>
+          <details class="module"><summary><span><b class="module-num">04</b> Modelos personalizados</span></summary><ul><li>Conceito de modelos personalizados</li><li>API da OpenAI</li><li>Documentação e recursos</li><li>Criação e implementação</li><li>Treinamento e avaliação</li><li>Testes e publicação</li></ul></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">04 / Competências transversais</div><h2>Além do <span class="gradient">código.</span></h2><p>Habilidades sociais, organizativas e metodológicas importantes para desenvolver soluções com qualidade.</p></div>
+        <div class="soft-skills">
+          <div class="skill"><div class="skill-icon">⌘</div><p>Raciocínio lógico</p></div>
+          <div class="skill"><div class="skill-icon">◎</div><p>Atenção aos detalhes</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formacao">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">05 / Formação</div><h2>Conhecimento que <span class="gradient">abre caminhos.</span></h2></div>
+        <div class="school-card"><div><h3>SENAI Ary Torres</h3><p>Inteligências Artificiais Generativas Aplicadas à Programação – ChatGPT</p></div><div class="school-tag">FORMAÇÃO CONCLUÍDA</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato"><div class="container footer-inner"><div>© <span id="year"></span> <strong>Henrique DEV</strong> · Feito com HTML, CSS e JavaScript.</div><a href="https://github.com/henrimory" target="_blank" rel="noopener noreferrer">github.com/henrimory ↗</a></div></footer>
+  <a href="#inicio" class="backtop" id="backtop" aria-label="Voltar ao topo">↑</a>
+
+  <script>
+    // Menu responsivo
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Ano automático e botão voltar ao topo
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const backtop = document.getElementById('backtop');
+    window.addEventListener('scroll', () => backtop.classList.toggle('show', window.scrollY > 500));
+
+    // Cometas animados na Hero: partículas com trilhas luminosas.
+    const canvas = document.getElementById('comets');
+    const ctx = canvas.getContext('2d');
+    let width, height, comets = [], animationId;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width; height = rect.height;
+      canvas.width = width * dpr; canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function newComet(randomStart = false) {
+      return {
+        x: randomStart ? Math.random() * width : width * (.45 + Math.random() * .7),
+        y: randomStart ? Math.random() * height * .8 : -30 - Math.random() * 180,
+        length: 55 + Math.random() * 125,
+        speed: 2.2 + Math.random() * 3.4,
+        size: .7 + Math.random() * 1.5,
+        opacity: .35 + Math.random() * .6
+      };
+    }
+    function drawComets() {
+      ctx.clearRect(0, 0, width, height);
+      if (!reducedMotion) {
+        if (comets.length < 13 && Math.random() < .08) comets.push(newComet());
+        comets.forEach((c, i) => {
+          const tailX = c.x - c.length, tailY = c.y - c.length * .58;
+          const grad = ctx.createLinearGradient(c.x, c.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(126,245,255,${c.opacity})`);
+          grad.addColorStop(.35, `rgba(92,174,255,${c.opacity * .4})`);
+          grad.addColorStop(1, 'rgba(120,100,255,0)');
+          ctx.strokeStyle = grad; ctx.lineWidth = c.size; ctx.beginPath();
+          ctx.moveTo(c.x, c.y); ctx.lineTo(tailX, tailY); ctx.stroke();
+          ctx.fillStyle = `rgba(220,252,255,${c.opacity})`;
+          ctx.shadowBlur = 13; ctx.shadowColor = '#58e6f2';
+          ctx.beginPath(); ctx.arc(c.x, c.y, c.size * 1.25, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+          c.x -= c.speed; c.y += c.speed * .58;
+          if (c.y > height + 80 || c.x < -180) comets.splice(i, 1);
+        });
+      }
+      animationId = requestAnimationFrame(drawComets);
+    }
+    resizeCanvas();
+    for (let i = 0; i < 5; i++) comets.push(newComet(true));
+    drawComets();
+    window.addEventListener('resize', resizeCanvas);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(animationId);
+      else drawComets();
+    });
+  </script>
+</body>
+</html>
